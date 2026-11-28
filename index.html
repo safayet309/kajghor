@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কাজঘর – ফাইল কনভার্ট, PDF ও ছবি রিসাইজ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#F7F6F2;--surface:#FFFFFF;--ink:#1C2033;--muted:#5E6378;--line:#E4E2DA;--primary:#2B3A9E;--primary-ink:#FFFFFF;--teal:#14907A;--gold:#F4B83A;--soft:#EEF0FB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161F;--surface:#1D2030;--ink:#ECEEF8;--muted:#A0A5BC;--line:#2E3248;--primary:#8E9BFF;--primary-ink:#10132B;--teal:#4CD0B6;--soft:#252A47}}
+:root[data-theme="dark"]{--bg:#14161F;--surface:#1D2030;--ink:#ECEEF8;--muted:#A0A5BC;--line:#2E3248;--primary:#8E9BFF;--primary-ink:#10132B;--teal:#4CD0B6;--soft:#252A47}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--primary);display:grid;place-items:center;position:relative}
+.logo::before{content:"";width:20px;height:20px;border:3px solid var(--primary-ink);border-radius:5px;transform:rotate(45deg)}
+.logo::after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+h1{font-size:30px;margin:0;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.tag{color:var(--muted);margin:2px 0 0;font-size:15px}
+.privacy{margin:18px 0 0;padding:10px 14px;background:var(--soft);border-radius:10px;font-size:14px;color:var(--ink)}
+nav{display:flex;gap:8px;margin:22px 0 18px;overflow-x:auto;padding-bottom:4px}
+nav button{flex:1 0 auto;font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+nav button small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+nav button[aria-selected="true"]{border-color:var(--primary);box-shadow:inset 0 -4px 0 var(--primary)}
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel.on{display:block}
+h2{margin:0 0 4px;font-size:21px}
+.sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--primary);background:var(--soft)}
+.drop b{color:var(--primary)}
+.drop input{display:none}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:16px 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);font-weight:500}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-width:120px}
+input[type=range]{accent-color:var(--primary);width:170px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{font:inherit;font-weight:600;padding:11px 22px;border-radius:12px;border:0;background:var(--primary);color:var(--primary-ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--teal);color:#fff}
+.list{display:grid;gap:8px;margin:10px 0}
+.item{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.item img{width:46px;height:46px;object-fit:cover;border-radius:8px}
+.item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .nm small{display:block;color:var(--muted)}
+.item a,.mini{font:inherit;font-size:14px;font-weight:600;color:var(--teal);text-decoration:none;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 10px;cursor:pointer}
+.mini{color:var(--ink);padding:4px 9px}
+.res{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;margin-top:14px}
+canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0/16px 16px}
+.info{font-size:14px;color:var(--muted)}
+.warn{color:#B3470F}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+footer{padding:26px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:520px){h1{font-size:26px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo" aria-hidden="true"></div><div><h1>কাজঘর</h1><p class="tag">ছোট ছোট দরকারি কাজের এক জায়গা</p></div></div>
+  <p class="privacy">আপনার ফাইল কোথাও আপলোড হয় না। সব কাজ আপনার ব্রাউজারেই হয়।</p>
+</header>
+
+<nav role="tablist" aria-label="টুলস">
+  <button role="tab" id="t-convert" data-tab="convert"><span>ফাইল কনভার্ট</span><small>JPG, PNG, WebP</small></button>
+  <button role="tab" id="t-pdf" data-tab="pdf"><span>PDF বানান</span><small>ছবি থেকে PDF</small></button>
+  <button role="tab" id="t-resize" data-tab="resize"><span>ছবি রিসাইজ</span><small>চাকরির আবেদনের মাপে</small></button>
+</nav>
+
+<section class="panel" id="convert">
+  <h2>ফাইল কনভার্ট</h2>
+  <p class="sub">এক বা একাধিক ছবি দিন, পছন্দের ফরম্যাটে বদলে নিন।</p>
+  <label class="drop" id="cdrop"><input type="file" accept="image/*" multiple><b>ছবি বাছুন</b> অথবা এখানে টেনে এনে ছাড়ুন</label>
+  <div class="list" id="clist"></div>
+  <div class="row">
+    <label class="f">নতুন ফরম্যাট<select id="cfmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+    <label class="f">কোয়ালিটি <span id="cqv">85%</span><input type="range" id="cq" min="30" max="100" value="85"></label>
+    <button class="btn" id="cgo" disabled>কনভার্ট করুন</button>
+  </div>
+  <div class="list" id="cout"></div>
+  <p class="note">PNG ফরম্যাটে কোয়ালিটি স্লাইডার কাজ করে না। HEIC ও AVIF পরে যোগ হবে।</p>
+</section>
+
+<section class="panel" id="pdf">
+  <h2>PDF বানান</h2>
+  <p class="sub">ছবিগুলো সাজিয়ে একটি PDF ফাইল তৈরি করুন। প্রতিটি ছবি আলাদা পাতায় যাবে।</p>
+  <label class="drop" id="pdrop"><input type="file" accept="image/*" multiple><b>ছবি বাছুন</b> অথবা এখানে টেনে এনে ছাড়ুন</label>
+  <div class="list" id="plist"></div>
+  <div class="row">
+    <label class="f">পাতার মাপ<select id="psize"><option value="a4">A4</option><option value="letter">Letter</option></select></label>
+    <label class="f">মার্জিন<select id="pmar"><option value="10">সাধারণ</option><option value="0">কোনো মার্জিন নেই</option><option value="20">বড়</option></select></label>
+    <button class="btn" id="pgo" disabled>PDF তৈরি করুন</button>
+  </div>
+  <div class="list" id="pout"></div>
+</section>
+
+<section class="panel" id="resize">
+  <h2>ছবি রিসাইজ</h2>
+  <p class="sub">আবেদনের মাপ ও ফাইল সাইজ মিলিয়ে ছবি বানান।</p>
+  <label class="drop" id="rdrop"><input type="file" accept="image/*"><b>একটি ছবি বাছুন</b> অথবা এখানে টেনে এনে ছাড়ুন</label>
+  <div class="row">
+    <label class="f">প্রিসেট মাপ<select id="rpre">
+      <option value="300x300">ছবি ৩০০×৩০০ px</option>
+      <option value="300x370">ছবি ৩০০×৩৭০ px</option>
+      <option value="413x531">পাসপোর্ট ছবি ৪১৩×৫৩১ px (৩.৫×৪.৫ সেমি)</option>
+      <option value="450x600">ছবি ৪৫০×৬০০ px</option>
+      <option value="300x80">সিগনেচার ৩০০×৮০ px</option>
+      <option value="custom">নিজের মাপ</option></select></label>
+    <label class="f">প্রস্থ (px)<input type="number" id="rw" min="10" max="4000" value="300"></label>
+    <label class="f">উচ্চতা (px)<input type="number" id="rh" min="10" max="4000" value="300"></label>
+  </div>
+  <div class="row">
+    <label class="f">ছবি বসানোর ধরন<select id="rfit"><option value="cover">কেটে ভরাট করুন (ক্রপ)</option><option value="contain">পুরো ছবি রেখে সাদা জায়গা দিন</option></select></label>
+    <label class="f">সর্বোচ্চ ফাইল সাইজ (KB)<input type="number" id="rkb" min="5" max="5000" placeholder="যেমন 100"></label>
+    <button class="btn alt" id="rgo" disabled>ছবি তৈরি করুন</button>
+  </div>
+  <div class="res" id="rres" hidden>
+    <canvas id="rcv"></canvas>
+    <div><p class="info" id="rinfo"></p><a class="btn" id="rdl" download="resized.jpg">ডাউনলোড (JPG)</a></div>
+  </div>
+  <p class="note">প্রিসেটগুলো প্রচলিত উদাহরণ। আবেদনের বিজ্ঞপ্তিতে যে মাপ লেখা আছে, সেটাই ব্যবহার করুন।</p>
+</section>
+</div>
+<footer>কাজঘর · আপনার ডিভাইসেই সব কাজ</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const kb=n=>(n/1024).toFixed(n<10240?1:0)+" KB";
+function loadImg(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("পড়া যায়নি: "+f.name));i.src=u;})}
+const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+function drop(sel,cb){const el=$(sel),inp=el.querySelector("input");
+  inp.onchange=()=>{cb([...inp.files]);inp.value=""};
+  ["dragenter","dragover"].forEach(e=>el.addEventListener(e,ev=>{ev.preventDefault();el.classList.add("over")}));
+  ["dragleave","drop"].forEach(e=>el.addEventListener(e,ev=>{ev.preventDefault();el.classList.remove("over")}));
+  el.addEventListener("drop",ev=>cb([...ev.dataTransfer.files]));}
+const imgs=a=>a.filter(f=>f.type.startsWith("image/"));
+function dlItem(url,name,sub,fname){const d=document.createElement("div");d.className="item";
+  d.innerHTML='<img alt="" src="'+url+'"><div class="nm">'+name+'<small>'+sub+'</small></div>';
+  const a=document.createElement("a");a.href=url;a.download=fname;a.textContent="ডাউনলোড";d.appendChild(a);return d;}
+
+/* tabs */
+const tabs=["convert","pdf","resize"];
+function show(){const h=location.hash.slice(1);const t=tabs.includes(h)?h:"convert";
+  tabs.forEach(n=>{$("#"+n).classList.toggle("on",n===t);$("#t-"+n).setAttribute("aria-selected",n===t)});}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.tab});
+addEventListener("hashchange",show);show();
+
+/* convert */
+let cf=[];
+drop("#cdrop",f=>{cf=imgs(f);$("#clist").innerHTML=cf.map(x=>'<div class="item"><div class="nm">'+x.name+'<small>'+kb(x.size)+'</small></div></div>').join("");$("#cgo").disabled=!cf.length;$("#cout").innerHTML=""});
+$("#cq").oninput=e=>$("#cqv").textContent=e.target.value+"%";
+$("#cgo").onclick=async()=>{const t=$("#cfmt").value,q=$("#cq").value/100,ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"}[t];
+  const out=$("#cout");out.innerHTML="";
+  for(const f of cf){try{const i=await loadImg(f),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;
+    const x=c.getContext("2d");if(t==="image/jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(i,0,0);
+    const b=await blobOf(c,t,q);
+    if(!b||b.type!==t){out.insertAdjacentHTML("beforeend",'<p class="warn">'+f.name+': এই ব্রাউজার '+ext.toUpperCase()+' বানাতে পারে না।</p>');continue}
+    out.appendChild(dlItem(URL.createObjectURL(b),f.name.replace(/\.[^.]+$/,"")+"."+ext,kb(f.size)+" থেকে "+kb(b.size),f.name.replace(/\.[^.]+$/,"")+"."+ext));
+  }catch(e){out.insertAdjacentHTML("beforeend",'<p class="warn">'+e.message+'</p>')}}};
+
+/* pdf */
+let pf=[];
+function drawP(){const l=$("#plist");l.innerHTML="";
+  pf.forEach((o,i)=>{const d=document.createElement("div");d.className="item";
+    d.innerHTML='<img alt="" src="'+o.url+'"><div class="nm">'+(i+1)+". "+o.f.name+'<small>'+kb(o.f.size)+'</small></div>';
+    [["↑",-1],["↓",1]].forEach(([s,k])=>{const b=document.createElement("button");b.className="mini";b.textContent=s;b.setAttribute("aria-label",k<0?"উপরে নিন":"নিচে নিন");
+      b.onclick=()=>{const j=i+k;if(j<0||j>=pf.length)return;[pf[i],pf[j]]=[pf[j],pf[i]];drawP()};d.appendChild(b)});
+    const r=document.createElement("button");r.className="mini";r.textContent="বাদ";r.onclick=()=>{pf.splice(i,1);drawP()};d.appendChild(r);l.appendChild(d)});
+  $("#pgo").disabled=!pf.length;}
+drop("#pdrop",f=>{imgs(f).forEach(x=>pf.push({f:x,url:URL.createObjectURL(x)}));drawP()});
+$("#pgo").onclick=async()=>{const btn=$("#pgo");btn.disabled=true;btn.textContent="তৈরি হচ্ছে…";
+  try{const {jsPDF}=window.jspdf,m=+$("#pmar").value,doc=new jsPDF({unit:"mm",format:$("#psize").value}),
+    pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight();
+    for(let i=0;i<pf.length;i++){const im=await loadImg(pf[i].f),k=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight)),
+      c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+      const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      const s=Math.min((pw-2*m)/c.width,(ph-2*m)/c.height),w=c.width*s,h=c.height*s;
+      if(i)doc.addPage();doc.addImage(c.toDataURL("image/jpeg",.9),"JPEG",(pw-w)/2,(ph-h)/2,w,h)}
+    const b=doc.output("blob"),o=$("#pout");o.innerHTML="";
+    const d=document.createElement("div");d.className="item";d.innerHTML='<div class="nm">kajghor.pdf<small>'+pf.length+' পাতা, '+kb(b.size)+'</small></div>';
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kajghor.pdf";a.textContent="ডাউনলোড";d.appendChild(a);o.appendChild(d);
+  }catch(e){$("#pout").innerHTML='<p class="warn">PDF বানানো যায়নি: '+e.message+'</p>'}
+  btn.textContent="PDF তৈরি করুন";btn.disabled=false;};
+
+/* resize */
+let ri=null;
+drop("#rdrop",async f=>{const x=imgs(f)[0];if(!x)return;try{ri=await loadImg(x);$("#rgo").disabled=false;$("#rdrop").firstChild.nextSibling&&0;run()}catch(e){alert(e.message)}});
+$("#rpre").onchange=e=>{if(e.target.value!=="custom"){const [w,h]=e.target.value.split("x");$("#rw").value=w;$("#rh").value=h}};
+["#rw","#rh"].forEach(s=>$(s).oninput=()=>$("#rpre").value="custom");
+async function run(){if(!ri)return;const W=+$("#rw").value||300,H=+$("#rh").value||300,cv=$("#rcv"),x=cv.getContext("2d");
+  cv.width=W;cv.height=H;x.fillStyle="#fff";x.fillRect(0,0,W,H);
+  const iw=ri.naturalWidth,ih=ri.naturalHeight,s=$("#rfit").value==="cover"?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih),w=iw*s,h=ih*s;
+  x.imageSmoothingQuality="high";x.drawImage(ri,(W-w)/2,(H-h)/2,w,h);
+  const max=+$("#rkb").value*1024;let q=.95,b=await blobOf(cv,"image/jpeg",q),msg="";
+  if(max){let lo=.05,hi=.95,best=null;
+    for(let n=0;n<8;n++){q=(lo+hi)/2;const t=await blobOf(cv,"image/jpeg",q);if(t.size<=max){best=t;lo=q}else hi=q}
+    if(best)b=best;else{b=await blobOf(cv,"image/jpeg",.05);msg=' <span class="warn">সর্বনিম্ন কোয়ালিটিতেও ফাইল বড়। মাপ ছোট করে দেখুন।</span>'}}
+  const old=$("#rdl").href;if(old.startsWith("blob:"))URL.revokeObjectURL(old);
+  $("#rdl").href=URL.createObjectURL(b);$("#rres").hidden=false;
+  $("#rinfo").innerHTML="মাপ: "+W+"×"+H+" px<br>ফাইল সাইজ: "+kb(b.size)+msg;}
+$("#rgo").onclick=run;
+</script>
+</body>
+</html>
